@@ -399,6 +399,12 @@ def run_training_and_evaluation() -> dict[str, Any]:
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     EVAL_DIR.mkdir(parents=True, exist_ok=True)
 
+    required_splits = [DATASETS_DIR / "train.csv", DATASETS_DIR / "validation.csv", DATASETS_DIR / "test.csv"]
+    if not all(p.is_file() for p in required_splits):
+        from dataset_pipeline.generate_dataset import generate_and_save
+
+        generate_and_save(DATASETS_DIR)
+
     train_df = pd.read_csv(DATASETS_DIR / "train.csv")
     val_df = pd.read_csv(DATASETS_DIR / "validation.csv")
     test_df = pd.read_csv(DATASETS_DIR / "test.csv")

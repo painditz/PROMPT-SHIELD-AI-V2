@@ -55,6 +55,29 @@ def test_no_runtime_dependency_on_old_repo():
     nb_text = nb_path.read_text(encoding="utf-8")
     assert "kunal044" not in nb_text
     assert "painditz/PROMPT-SHIELD-AI-V2" in nb_text
+    assert "dataset_pipeline.generate_dataset" in nb_text
 
     eval_summary = json.loads((ROOT_DIR / "evaluation" / "evaluation_summary.json").read_text(encoding="utf-8"))
     assert len(eval_summary["models"]) == 5
+
+
+def test_dataset_pipeline_immune_to_hf_datasets_shadowing(tmp_path: Path):
+    """Ensure dataset generation works even when third-party `datasets` is in sys.modules."""
+    import types
+
+    prev = sys.modules.get("datasets")
+    fake_hf = types.ModuleType("datasets")
+    sys.modules["datasets"] = fake_hf
+    try:
+        from dataset_pipeline.generate_dataset import generate_and_save
+
+        meta = generate_and_save(tmp_path, seed=42)
+        assert meta["total_samples"] >= 1000
+        assert (tmp_path / "train.csv").is_file()
+        assert (tmp_path / "validation.csv").is_file()
+        assert (tmp_path / "test.csv").is_file()
+    finally:
+        if prev is not None:
+            sys.modules["datasets"] = prev
+        else:
+            sys.modules.pop("datasets", None)

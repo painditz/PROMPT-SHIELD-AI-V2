@@ -2,6 +2,14 @@
 
 All notable changes in **Prompt Shield AI V2** are documented in this file.
 
+## [2.0.1] - 2026-12-09
+
+### Fixed
+- **Google Colab `ModuleNotFoundError: No module named 'datasets.generate_dataset'`**: Extracted dataset generation into collision-free [`dataset_pipeline/`](dataset_pipeline/generate_dataset.py) package to prevent shadowing by Hugging Face's preinstalled `datasets` package on Colab, while preserving [`datasets/generate_dataset.py`](datasets/generate_dataset.py) as a backward-compatible CLI entrypoint.
+- **Package Initialization & Discovery**: Added `__init__.py` files across `dataset_pipeline/`, `datasets/`, `evaluation/`, `backend/*`, `scripts/`, and `tests/`, plus `pyproject.toml`.
+- **Idempotent Colab Setup**: Updated [`notebooks/PromptShield_AI_V2.ipynb`](notebooks/PromptShield_AI_V2.ipynb) to automatically clone `painditz/PROMPT-SHIELD-AI-V2` (with dynamic ZIP fallback), configure `PROJECT_ROOT`/`sys.path`, install missing dependencies, and run cleanly across multiple re-executions.
+- **Auto-Dataset Generation Guard**: Updated [`evaluation/train_and_evaluate.py`](evaluation/train_and_evaluate.py) to generate splits automatically if CSV files are missing.
+
 ## [2.0.0] - 2026-12-09
 
 ### Added

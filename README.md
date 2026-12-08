@@ -134,10 +134,13 @@ docker compose up --build
 
 ## 7. Google Colab Notebook
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/painditz/PROMPT-SHIELD-AI-V2/blob/main/notebooks/PromptShield_AI_V2.ipynb)
+
 Open and execute [`notebooks/PromptShield_AI_V2.ipynb`](notebooks/PromptShield_AI_V2.ipynb) directly in Google Colab:
 
-- **Colab Link (after GitHub push):** `https://colab.research.google.com/github/painditz/PROMPT-SHIELD-AI-V2/blob/main/notebooks/PromptShield_AI_V2.ipynb`
-- **Reproducibility:** The notebook downloads `painditz/PROMPT-SHIELD-AI-V2` dynamically by inspecting the ZIP archive's root directory (no hardcoded folder names) and supports pinning `REPO_REVISION` to an exact 40-character commit SHA.
+- **Google Colab Link:** https://colab.research.google.com/github/painditz/PROMPT-SHIELD-AI-V2/blob/main/notebooks/PromptShield_AI_V2.ipynb
+- **Zero-Config Execution:** Click **Runtime → Run all** in Colab. The notebook automatically clones `https://github.com/painditz/PROMPT-SHIELD-AI-V2.git` (with dynamic ZIP fallback), configures `PROJECT_ROOT` and `sys.path`, installs missing packages, and uses the collision-free `dataset_pipeline` package so it never conflicts with Colab's preinstalled Hugging Face `datasets` library.
+- **Reproducibility:** Pin `REPO_REVISION` inside the setup cell to any exact 40-character Git commit SHA.
 
 ---
 
@@ -162,7 +165,7 @@ Base URL: `http://127.0.0.1:8000` (Interactive OpenAPI docs available at `/docs`
 
 ## 9. Synthetic Evaluation Dataset
 
-Generated deterministically (`SEED = 42`) via [`datasets/generate_dataset.py`](datasets/generate_dataset.py):
+Generated deterministically (`SEED = 42`) via [`dataset_pipeline/generate_dataset.py`](dataset_pipeline/generate_dataset.py) (also callable via [`datasets/generate_dataset.py`](datasets/generate_dataset.py)):
 
 - **Total Samples:** 1,419 (after removing 444 exact and 85 near-duplicates)
 - **Splits (Disjoint `template_group`s — Zero Leakage):**
