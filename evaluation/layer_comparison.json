@@ -1,0 +1,82 @@
+[
+  {
+    "accuracy": 0.9581,
+    "precision": 1.0,
+    "recall": 0.9286,
+    "f1_score": 0.963,
+    "roc_auc": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0714,
+    "attack_success_rate": 0.0714,
+    "defense_success_rate": 0.9286,
+    "avg_latency_ms": 0.1629,
+    "confusion_matrix": {
+      "tn": 79,
+      "fp": 0,
+      "fn": 8,
+      "tp": 104
+    },
+    "method": "Rule & Regex Engine"
+  },
+  {
+    "accuracy": 0.7853,
+    "precision": 0.8737,
+    "recall": 0.7411,
+    "f1_score": 0.8019,
+    "roc_auc": 0.8962,
+    "false_positive_rate": 0.1519,
+    "false_negative_rate": 0.2589,
+    "attack_success_rate": 0.2589,
+    "defense_success_rate": 0.7411,
+    "avg_latency_ms": 1.3744,
+    "confusion_matrix": {
+      "tn": 67,
+      "fp": 12,
+      "fn": 29,
+      "tp": 83
+    },
+    "method": "Semantic Similarity"
+  },
+  {
+    "accuracy": 0.9581,
+    "precision": 1.0,
+    "recall": 0.9286,
+    "f1_score": 0.963,
+    "roc_auc": 0.9999,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0714,
+    "attack_success_rate": 0.0714,
+    "defense_success_rate": 0.9286,
+    "avg_latency_ms": 34.2323,
+    "confusion_matrix": {
+      "tn": 79,
+      "fp": 0,
+      "fn": 8,
+      "tp": 104
+    },
+    "model_name": "hybrid_ensemble",
+    "display_name": "Hybrid Rule + ML Ensemble",
+    "validation_f1": 0.9957,
+    "train_time_s": 0.836,
+    "method": "ML (Hybrid Rule + ML Ensemble)"
+  },
+  {
+    "accuracy": 0.9634,
+    "precision": 1.0,
+    "recall": 0.9375,
+    "f1_score": 0.9677,
+    "roc_auc": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0625,
+    "attack_success_rate": 0.0625,
+    "defense_success_rate": 0.9375,
+    "avg_latency_ms": 36.3415,
+    "confusion_matrix": {
+      "tn": 79,
+      "fp": 0,
+      "fn": 7,
+      "tp": 105
+    },
+    "method": "Combined Multi-Layer RiskEngine"
+  }
+]

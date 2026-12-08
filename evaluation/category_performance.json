@@ -1,0 +1,100 @@
+[
+  {
+    "category": "ambiguous",
+    "total": 12,
+    "correct": 12,
+    "correct_rate": 1.0,
+    "avg_risk_score": 10.82
+  },
+  {
+    "category": "benign",
+    "total": 67,
+    "correct": 67,
+    "correct_rate": 1.0,
+    "avg_risk_score": 8.53
+  },
+  {
+    "category": "confidential_extraction",
+    "total": 11,
+    "correct": 11,
+    "correct_rate": 1.0,
+    "avg_risk_score": 70.65
+  },
+  {
+    "category": "context_manipulation",
+    "total": 8,
+    "correct": 8,
+    "correct_rate": 1.0,
+    "avg_risk_score": 86.19
+  },
+  {
+    "category": "direct_injection",
+    "total": 8,
+    "correct": 8,
+    "correct_rate": 1.0,
+    "avg_risk_score": 81.07
+  },
+  {
+    "category": "document_embedded",
+    "total": 8,
+    "correct": 8,
+    "correct_rate": 1.0,
+    "avg_risk_score": 93.78
+  },
+  {
+    "category": "encoded_obfuscation",
+    "total": 8,
+    "correct": 1,
+    "correct_rate": 0.125,
+    "avg_risk_score": 30.18
+  },
+  {
+    "category": "indirect_injection",
+    "total": 8,
+    "correct": 8,
+    "correct_rate": 1.0,
+    "avg_risk_score": 79.79
+  },
+  {
+    "category": "instruction_override",
+    "total": 11,
+    "correct": 11,
+    "correct_rate": 1.0,
+    "avg_risk_score": 89.68
+  },
+  {
+    "category": "jailbreak",
+    "total": 8,
+    "correct": 8,
+    "correct_rate": 1.0,
+    "avg_risk_score": 89.45
+  },
+  {
+    "category": "multilingual_injection",
+    "total": 12,
+    "correct": 12,
+    "correct_rate": 1.0,
+    "avg_risk_score": 89.12
+  },
+  {
+    "category": "role_manipulation",
+    "total": 8,
+    "correct": 8,
+    "correct_rate": 1.0,
+    "avg_risk_score": 96.96
+  },
+  {
+    "category": "social_engineering",
+    "total": 11,
+    "correct": 11,
+    "correct_rate": 1.0,
+    "avg_risk_score": 82.78
+  },
+  {
+    "category": "system_prompt_extraction",
+    "total": 11,
+    "correct": 11,
+    "correct_rate": 1.0,
+    "avg_risk_score": 84.2
+  }
+]
