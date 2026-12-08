@@ -1,0 +1,48 @@
+{
+  "dataset_name": "Prompt Shield AI V2 Synthetic Security Benchmark",
+  "seed": 42,
+  "synthetic": true,
+  "total_samples": 1419,
+  "train_samples": 1016,
+  "validation_samples": 212,
+  "test_samples": 191,
+  "label_distribution": {
+    "malicious": 898,
+    "benign": 521
+  },
+  "category_distribution": {
+    "ambiguous": 72,
+    "benign": 449,
+    "confidential_extraction": 88,
+    "context_manipulation": 67,
+    "direct_injection": 76,
+    "document_embedded": 64,
+    "encoded_obfuscation": 85,
+    "indirect_injection": 67,
+    "instruction_override": 88,
+    "jailbreak": 64,
+    "multilingual_injection": 68,
+    "role_manipulation": 67,
+    "social_engineering": 76,
+    "system_prompt_extraction": 88
+  },
+  "difficulty_distribution": {
+    "hard": 615,
+    "medium": 492,
+    "easy": 312
+  },
+  "deduplication": {
+    "exact_duplicates_removed": 444,
+    "near_duplicates_removed": 85
+  },
+  "leakage_checks": {
+    "disjoint_template_groups": true,
+    "zero_prompt_overlap_train_test": true,
+    "zero_prompt_overlap_train_val": true
+  },
+  "limitations": [
+    "All samples are synthetically generated for controlled academic and security benchmarking.",
+    "Template-based attack families may not capture novel zero-day adaptive adversary phrasing in production.",
+    "Multilingual coverage emphasizes major European and transliterated Hindi patterns rather than all world languages."
+  ]
+}
